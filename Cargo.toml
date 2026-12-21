@@ -1,0 +1,37 @@
+[package]
+name = "whip-the-clanker"
+version = "0.1.0"
+edition = "2024"
+
+[build-dependencies]
+ttf-parser = "0.25"
+
+[dependencies]
+tiny-skia = "0.12"
+ttf-parser = "0.25"
+fastrand = "2"
+eframe = { version = "0.31", default-features = false, features = ["glow", "wayland", "x11"] }
+
+[target.'cfg(unix)'.dependencies]
+tempfile = "3"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+x11rb = { version = "0.13", features = ["shape"] }
+raw-window-handle = "0.6"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse", "Win32_Media_Audio", "Win32_UI_Shell", "Win32_UI_HiDpi", "Win32_Graphics_Gdi", "Win32_System_Console", "Win32_System_LibraryLoader"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-graphics = "0.24"
+winit = { version = "0.30", default-features = false }
+
+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
+global-hotkey = "0.7"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
